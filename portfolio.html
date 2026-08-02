@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Abdul Wahab — Backend Developer</title>
+  <meta name="description" content="Portfolio of Abdul Wahab, an IT student at NUML and backend developer focused on API architecture and database management, graduating in February 2027.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+/* =========================================
+   DESIGN TOKENS — retro CRT, readable text
+========================================= */
+:root {
+  --bg: #0D0904;
+  --surface: #150E07;
+  --surface-alt: #1D130A;
+  --border: #3D2712;
+  --border-bright: rgba(217, 117, 43, 0.45);
+  --text: #EDEBE7;
+  --text-bright: #F2A356;
+  --text-muted: #ACA89F;
+  --accent: #D9752B;
+  --accent-soft: rgba(217, 117, 43, 0.14);
+  --accent-ink: #0D0904;
+  --status-on: #7FDB8C;
+  --glow: 0 0 14px rgba(217, 117, 43, 0.4);
+  --grid-line: rgba(217, 117, 43, 0.07);
+
+  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  --container-width: 1120px;
+}
+
+/* =========================================
+   RESET & BASE
+========================================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  position: relative;
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 28px 28px;
+  color: var(--text);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(232, 150, 90, 0.025) 0px,
+    rgba(232, 150, 90, 0.025) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  z-index: 999;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 45%, rgba(0, 0, 0, 0.6) 145%);
+  z-index: 998;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+/* =========================================
+   NAVIGATION
+========================================= */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: rgba(13, 9, 4, 0.88);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-container {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 1.1rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-logo {
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-bright);
+}
+
+.logo-dot {
+  color: var(--accent);
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+}
+
+.nav-links a {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  transition: color 0.2s ease, text-shadow 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: var(--accent);
+  text-shadow: var(--glow);
+}
+
+/* =========================================
+   HERO
+========================================= */
+.hero {
+  padding: 6rem 2rem;
+}
+
+.hero-container {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.hero-name {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  font-size: 2.9rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.15;
+  margin-bottom: 1.25rem;
+  color: var(--text-bright);
+  text-shadow: var(--glow);
+}
+
+.hero-tagline {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  max-width: 480px;
+  margin-bottom: 2.25rem;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.8rem 1.6rem;
+  border-radius: 3px;
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background-color: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: var(--glow);
+}
+
+.btn-primary:hover {
+  background-color: #EA8B47;
+}
+
+.btn-secondary {
+  border: 1px solid var(--border-bright);
+  color: var(--text);
+  background-color: transparent;
+}
+
+.btn-secondary:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: var(--glow);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+/* ---- Hero profile card ---- */
+.query-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgba(217, 117, 43, 0.07), 0 25px 60px -25px rgba(0, 0, 0, 0.8);
+}
+
+.query-card-header {
+  padding: 0.85rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+  background-color: var(--surface-alt);
+}
+
+.query-card-title {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.profile-rows {
+  padding: 0.5rem 1.5rem;
+}
+
+.profile-rows .fact-row {
+  padding: 1rem 0;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  color: var(--status-on);
+  font-weight: 500;
+}
+
+.status-pill::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--status-on);
+  box-shadow: 0 0 6px var(--status-on);
+}
+
+/* =========================================
+   SHARED SECTION STYLES
+========================================= */
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.25rem;
+}
+
+.path {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.section-heading {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  font-size: 1.9rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  margin-bottom: 1.5rem;
+  color: var(--text-bright);
+}
+
+/* =========================================
+   ABOUT
+========================================= */
+.about {
+  padding: 6rem 2rem;
+  border-top: 1px solid var(--border);
+}
+
+.about-container {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.3fr 0.7fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+.about-text {
+  color: var(--text-muted);
+  margin-bottom: 1.25rem;
+  max-width: 560px;
+}
+
+.about-text:last-child {
+  margin-bottom: 0;
+}
+
+.about-facts {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 1.75rem;
+  box-shadow: inset 0 0 0 1px rgba(217, 117, 43, 0.07);
+}
+
+.fact-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.fact-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.fact-row:first-child {
+  padding-top: 0;
+}
+
+.fact-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.fact-value {
+  font-size: 0.95rem;
+  color: var(--text);
+  font-weight: 500;
+  text-align: right;
+}
+
+/* =========================================
+   SKILLS
+========================================= */
+.skills {
+  padding: 6rem 2rem;
+  border-top: 1px solid var(--border);
+}
+
+.skills-container {
+  max-width: var(--container-width);
+  margin: 0 auto;
+}
+
+.skills-group {
+  margin-bottom: 2.5rem;
+}
+
+.skills-group:last-child {
+  margin-bottom: 0;
+}
+
+.skills-group-title {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 1rem;
+}
+
+.pill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.pill {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  padding: 0.5rem 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background-color: var(--surface);
+  color: var(--text);
+  transition: border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.pill:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: var(--glow);
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   PROJECTS
+========================================= */
+.projects {
+  position: relative;
+  overflow: hidden;
+  padding: 6rem 2rem;
+  border-top: 1px solid var(--border);
+}
+
+.projects-container {
+  position: relative;
+  z-index: 1;
+  max-width: var(--container-width);
+  margin: 0 auto;
+}
+
+.project-card {
+  position: relative;
+  margin-top: 3rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgba(217, 117, 43, 0.06), 0 25px 60px -30px rgba(0, 0, 0, 0.85);
+}
+
+.project-card + .project-card {
+  margin-top: 3.5rem;
+}
+
+.project-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--accent);
+  box-shadow: var(--glow);
+}
+
+.project-info {
+  padding: 3rem;
+}
+
+.project-tag {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 1rem;
+}
+
+.project-title {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  font-size: 1.8rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  margin-bottom: 1.25rem;
+  color: var(--text-bright);
+  text-shadow: var(--glow);
+}
+
+.cursor {
+  display: inline-block;
+  width: 3px;
+  height: 0.9em;
+  background-color: var(--accent);
+  box-shadow: var(--glow);
+  margin-left: 4px;
+  vertical-align: -2px;
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+.project-description {
+  color: var(--text-muted);
+  margin-bottom: 1.75rem;
+  max-width: 480px;
+}
+
+.project-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 2rem;
+}
+
+.stack-pill {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--text-muted);
+  background-color: var(--surface-alt);
+}
+
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.project-link svg {
+  width: 18px;
+  height: 18px;
+}
+
+.project-visual {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--surface-alt);
+  border-left: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.window-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+  background-color: var(--surface);
+}
+
+.window-title {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.window-body {
+  position: relative;
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+  background-color: var(--surface);
+}
+
+.project-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  filter: sepia(15%) saturate(85%);
+  transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+.project-card:hover .project-img {
+  transform: scale(1.02);
+  filter: sepia(0%) saturate(100%);
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+.footer {
+  padding: 6rem 2rem 2.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.footer-container {
+  max-width: var(--container-width);
+  margin: 0 auto;
+}
+
+.footer-heading {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  font-size: 1.9rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  margin-bottom: 1rem;
+  color: var(--text-bright);
+}
+
+.footer-text {
+  color: var(--text-muted);
+  max-width: 480px;
+  margin-bottom: 2.5rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 4rem;
+}
+
+.footer-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  padding: 0.85rem 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background-color: var(--surface);
+  color: var(--text);
+  transition: border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.footer-link svg {
+  width: 18px;
+  height: 18px;
+}
+
+.footer-link:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: var(--glow);
+  transform: translateY(-2px);
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+
+.footer-copy {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.footer-top-link {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  transition: color 0.2s ease;
+}
+
+.footer-top-link:hover {
+  color: var(--accent);
+  text-shadow: var(--glow);
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+@media (max-width: 900px) {
+  .nav-links {
+    display: none;
+  }
+
+  .hero-container {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .hero-name {
+    font-size: 2.2rem;
+  }
+
+  .about-container {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .section-heading {
+    font-size: 1.6rem;
+  }
+
+  .project-card {
+    grid-template-columns: 1fr;
+  }
+
+  .project-visual {
+    border-left: none;
+    border-top: 1px solid var(--border);
+  }
+
+  .project-title {
+    font-size: 1.5rem;
+  }
+
+  .footer-heading {
+    font-size: 1.6rem;
+  }
+
+  .footer-bottom {
+    justify-content: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor {
+    animation: none;
+  }
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- ===== Navigation ===== -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="#hero" class="nav-logo">AW<span class="logo-dot">.</span></a>
+
+      <ul class="nav-links">
+        <li><a href="#about">/about</a></li>
+        <li><a href="#projects">/projects</a></li>
+        <li><a href="#skills">/skills</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ===== Hero ===== -->
+  <section class="hero" id="hero">
+    <div class="hero-container">
+
+      <div class="hero-content">
+        <h1 class="hero-name">Abdul Wahab<span class="cursor"></span></h1>
+
+        <p class="hero-tagline">
+          Backend-focused developer working with PHP, Laravel, and Python, with practical front-end skills in HTML, CSS, and JavaScript.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">View my work</a>
+          
+          <!-- Resume Button -->
+          <a href="Abdul_Wahab_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px;">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+              <polyline points="10 9 9 9 8 9"></polyline>
+            </svg>
+            Resume
+          </a>
+
+          <a href="#contact" class="btn btn-secondary">Get in touch</a>
+        </div>
+      </div>
+
+      <div class="hero-response">
+        <div class="query-card">
+          <div class="query-card-header">
+            <span class="query-card-title">profile</span>
+          </div>
+          <div class="profile-rows">
+            <div class="fact-row">
+              <span class="fact-label">Location</span>
+              <span class="fact-value">Faisalabad, PK</span>
+            </div>
+            <div class="fact-row">
+              <span class="fact-label">Graduating </span>
+              <span class="fact-value">Feb 2027</span>
+            </div>
+            <div class="fact-row">
+              <span class="fact-label">Status</span>
+              <span class="fact-value status-pill">available</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== About ===== -->
+  <section class="about" id="about">
+    <div class="about-container">
+
+      <div class="about-content">
+        <p class="section-eyebrow"><span class="path">/about</span></p>
+        <h2 class="section-heading">About Me</h2>
+
+        <p class="about-text">
+          I'm a Bachelor of Science in Information Technology studying at the National University of Modern Languages (NUML, Fsd) graduating in 2027. I have a strong focus on backend development, API design, database management. I'm more drawn to the parts of an application involving routing logic, server-side execution, and data architecture.
+        </p>
+
+        <p class="about-text">
+          Currently, my hands-on practice revolves around building a web application using Python for backend development, FastAPI for server-side logic and endpoint routing, and MySQL for database management.
+        </p>
+      </div>
+
+      <div class="about-facts">
+        <div class="fact-row">
+          <span class="fact-label">Status</span>
+          <span class="fact-value">Student & Developer</span>
+        </div>
+        <div class="fact-row">
+          <span class="fact-label">Focus</span>
+          <span class="fact-value">Backend &amp; Systems</span>
+        </div>
+        <div class="fact-row">
+          <span class="fact-label">Education</span>
+          <span class="fact-value">B.S. Information Technology (NUML)</span>
+        </div>
+        <div class="fact-row">
+          <span class="fact-label">EXPERIENCE</span>
+          <span class="fact-value">Academic & Projects</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== Skills ===== -->
+  <section class="skills" id="skills">
+    <div class="skills-container">
+      <p class="section-eyebrow"><span class="path">/skills</span></p>
+      <h2 class="section-heading">Skills &amp; Tools</h2>
+
+      <div class="skills-group">
+        <h3 class="skills-group-title">Languages & Databases</h3>
+        <ul class="pill-list">
+          <li class="pill">PHP</li>
+          <li class="pill">Python</li>
+          <li class="pill">MySQL</li>
+          <li class="pill">JavaScript</li>
+          <li class="pill">HTML / CSS</li>
+        </ul>
+      </div>
+
+      <div class="skills-group">
+        <h3 class="skills-group-title">Frameworks & Technologies</h3>
+        <ul class="pill-list">
+          <li class="pill">Laravel</li>
+          <li class="pill">FastAPI</li>
+          <li class="pill">RESTful APIs</li>
+        </ul>
+      </div>
+
+      <div class="skills-group">
+        <h3 class="skills-group-title">Concepts & Environment</h3>
+        <ul class="pill-list">
+          <li class="pill">XAMPP</li>
+          <li class="pill">Role-Based Access</li>
+          <li class="pill">OOP Principles</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Projects ===== -->
+  <section class="projects" id="projects">
+    <div class="projects-container">
+      <p class="section-eyebrow"><span class="path">/projects</span></p>
+      <h2 class="section-heading">Projects</h2>
+
+      <!-- Project 1: Oblivion -->
+      <div class="project-card">
+
+        <div class="project-info">
+          <p class="project-tag">Final Year Project</p>
+          <h3 class="project-title">Oblivion<span class="cursor">_</span></h3>
+
+          <p class="project-description">
+            Oblivion is a custom technical backend tool engineered to streamline complex backend operations. Built utilizing the FastAPI framework, it demonstrates practical implementation of endpoint routing, data flow management, and scalable API structural design. The project serves as the technical foundation for my comprehensive academic research report.
+          </p>
+
+          <ul class="project-stack">
+            <li class="stack-pill">FastAPI</li>
+            <li class="stack-pill">Python</li>
+            <li class="stack-pill">MySQL</li>
+            <li class="stack-pill">RESTful APIs</li>
+          </ul>
+
+          <div class="project-actions">
+            <a href="https://github.com/awahabsagheer/oblivion" class="btn btn-primary project-link" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38
+                  0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13
+                  -.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66
+                  .07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15
+                  -.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0
+                  1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82
+                  1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01
+                  1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+              </svg>
+              View on GitHub
+            </a>
+          </div>
+        </div>
+
+        <div class="project-visual">
+          <div class="window-header">
+            <span class="window-title">geoviz.local/dashboard</span>
+          </div>
+          <div class="window-body">
+            <img src="1.png" alt="Oblivion GeoViz Map Preview" class="project-img">
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Project 2: Laravel E-Commerce Application -->
+      <div class="project-card">
+
+        <div class="project-info">
+          <p class="project-tag">Full-Stack E-Commerce Platform</p>
+          <h3 class="project-title">TechStore<span class="cursor">_</span></h3>
+
+          <p class="project-description">
+            A full-featured e-commerce platform built with Laravel and MySQL. Includes custom role-based authentication (`auth`, `admin`, `verified` middleware), dynamic product management with image validation, a session-based shopping cart, checkout routing, and a dedicated admin management dashboard.
+          </p>
+
+          <ul class="project-stack">
+            <li class="stack-pill">Laravel</li>
+            <li class="stack-pill">PHP</li>
+            <li class="stack-pill">MySQL</li>
+            <li class="stack-pill">Blade / JS</li>
+          </ul>
+
+          <div class="project-actions">
+            <a href="https://github.com/awahabsagheer/e-commerce-web-store" class="btn btn-primary project-link" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38
+                  0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13
+                  -.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66
+                  .07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15
+                  -.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0
+                  1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82
+                  1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01
+                  1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+              </svg>
+              View on GitHub
+            </a>
+          </div>
+        </div>
+
+        <div class="project-visual">
+          <div class="window-header">
+            <span class="window-title">techstore.local</span>
+          </div>
+          <div class="window-body">
+            <img src="2.png" alt="E-Commerce Web Store Preview" class="project-img">
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer" id="contact">
+    <div class="footer-container">
+      <p class="section-eyebrow"><span class="path">/contact</span></p>
+      <h2 class="footer-heading">Let's connect</h2>
+      <p class="footer-text">
+        Whether you have a question about my projects or just want to discuss backend architecture, my inbox is always open. I'll get back to you as soon as I can.
+      </p>
+
+      <div class="footer-links">
+        <a href="mailto:awahabsagheer103@gmail.com" class="footer-link">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <rect x="2" y="4" width="16" height="12" rx="2"/>
+            <path d="M3 5.5l7 5 7-5"/>
+          </svg>
+          awahabsagheer103@gmail.com
+        </a>
+
+        <a href="tel:+923232968847" class="footer-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.902.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.908.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          +92 323 2968847
+        </a>
+
+        <a href="https://wa.me/923232968847" class="footer-link" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.85.5 3.58 1.36 5.07L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.79 14.02c-.24.68-1.4 1.32-1.93 1.4-.5.08-1.12.11-1.81-.11-.42-.13-.96-.31-1.66-.6-2.92-1.26-4.83-4.2-4.98-4.4-.15-.2-1.19-1.58-1.19-3.02
+              0-1.44.75-2.15 1.02-2.44.27-.29.58-.36.78-.36.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .9 2.14.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.32.38-.45.51-.15.15-.31.31-.13.6.17.29.77 1.27 1.66 2.06 1.14 1.02 2.1 1.34 2.39 1.49.29.15.46.13.63-.08.17-.2.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.7.8 1.99.95.29.15.48.22.55.34.07.13.07.75-.17 1.43z"/>
+          </svg>
+          WhatsApp
+        </a>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">&copy; 2026 Abdul Wahab.</p>
+        <a href="#hero" class="footer-top-link">Back to top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
